@@ -1,0 +1,22 @@
+tasks:
+  install-dependencies:
+    name: Install dependencies
+    description: Download the Clojure and JVM dependencies used by the application.
+    command: clojure -P -M:run
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+services:
+  web-server:
+    name: Web Server
+    description: Run the Clojure Kit web application.
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+    commands:
+      start: |
+        ona environment port open 3000 --admission creator_only --name "Web Server"
+        HTTP_HOST=0.0.0.0 PORT=3000 clojure -M:run
+      ready: curl -fsS http://localhost:3000/healthz
