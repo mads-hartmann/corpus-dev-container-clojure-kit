@@ -1,0 +1,23 @@
+tasks:
+  install-dependencies:
+    name: Install dependencies
+    description: Download the Clojure and Maven dependencies declared in deps.edn
+    command: clojure -P
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+    prebuildRequiresSuccess: true
+
+services:
+  web:
+    name: web
+    description: Run the Clojure Kit HTTP server
+    commands:
+      start: |
+        ona environment port open 3000 --admission creator_only --name web
+        exec clojure -M:run
+      ready: curl -fsS http://localhost:3000/healthz
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
