@@ -1,0 +1,32 @@
+tasks:
+  installDeps:
+    name: Install dependencies
+    description: Install the Clojure CLI when needed and prefetch deps.edn dependencies.
+    command: |
+      set -e
+      if ! command -v clojure >/dev/null 2>&1; then
+        installer=/tmp/clojure-install.sh
+        curl -fsSL https://download.clojure.org/install/linux-install-1.11.1.1413.sh -o "$installer"
+        chmod +x "$installer"
+        sudo "$installer"
+        rm -f "$installer"
+      fi
+      clojure -P
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+services:
+  clojure-kit:
+    name: Clojure Kit
+    description: Run the Clojure Kit web server.
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+    commands:
+      start: |
+        set -e
+        ona environment port open 3000 --admission creator_only --name "Clojure Kit"
+        exec env PORT=3000 HTTP_HOST=0.0.0.0 clojure -M:run
+      ready: curl -fsS http://localhost:3000/healthz

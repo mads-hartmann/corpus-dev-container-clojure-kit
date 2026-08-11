@@ -1,0 +1,16 @@
+{
+  "name": "Clojure Kit",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/java": {
+      "version": "21"
+    }
+  },
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Clojure Kit",
+      "onAutoForward": "notify"
+    }
+  }
+}
