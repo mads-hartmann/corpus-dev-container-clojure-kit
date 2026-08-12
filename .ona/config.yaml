@@ -1,0 +1,22 @@
+services:
+  app:
+    name: Clojure Kit
+    description: Clojure Kit development server
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+    commands:
+      start: |
+        ona environment port open 3000 --admission creator_only --name "Clojure Kit"
+        exec clojure -M:run
+      ready: curl -fsS http://localhost:3000/healthz > /dev/null
+
+tasks:
+  install-deps:
+    name: Install dependencies
+    description: Prepare the Clojure CLI dependency cache
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+    command: clojure -P
