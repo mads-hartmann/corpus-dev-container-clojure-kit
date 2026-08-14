@@ -1,0 +1,22 @@
+tasks:
+  install-dependencies:
+    name: Install dependencies
+    description: Resolve and cache the Clojure dependencies from deps.edn.
+    command: clojure -P
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+services:
+  app:
+    name: Clojure Kit server
+    description: Run the Clojure Kit development server.
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+    commands:
+      start: |
+        ona environment port open 3000 --admission creator_only --name "Clojure Kit server"
+        exec clojure -M:run
+      ready: curl -fsS http://localhost:3000/healthz
